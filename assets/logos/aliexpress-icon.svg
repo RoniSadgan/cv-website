@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><title>AliExpress</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a00"/><stop offset="1" stop-color="#e62e04"/></linearGradient></defs>
+<rect width="48" height="48" rx="11" fill="url(#g)"/>
+<g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(4.2 3.6) scale(.82)">
+<path d="M39.716 8.269a2.77 2.77 0 0 0-2.72-2.77h-26a2.77 2.77 0 0 0-2.73 2.77"/>
+<rect width="37" height="34.206" x="5.5" y="8.294" rx="4" ry="4"/>
+<circle cx="13.126" cy="22.109" r="1.94"/><circle cx="34.855" cy="22.109" r="1.94"/>
+<path d="M13.296 23.999c1.072 5.907 6.73 9.825 12.637 8.752A10.87 10.87 0 0 0 34.685 24"/></g></svg>

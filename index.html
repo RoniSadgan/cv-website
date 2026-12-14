@@ -1,440 +1,432 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roni Sadgan | Manual QA Engineer</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cinzel:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Custom CSS Link -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roni Sadgan | QA Engineer · Manual &amp; Automation</title>
+  <meta name="description" content="Roni Sadgan, QA Engineer (Manual & Automation). Fintech testing, Python + Playwright + pytest automation, GitHub Actions CI.">
+  <meta name="theme-color" content="#0a0a10">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        gold: {
-                            100: '#FFF8DC',
-                            300: '#F4D068',
-                            400: '#E6C200',
-                            500: '#D4AF37',
-                            600: '#AA7C11',
-                            700: '#855E00',
-                            800: '#523A00',
-                        },
-                        obsidian: {
-                            900: '#090A0F',
-                            800: '#11131C',
-                            700: '#1A1D2B',
-                            600: '#25293B'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['Cinzel', 'serif']
-                    },
-                    boxShadow: {
-                        'gold-glow': '0 0 25px -5px rgba(212, 175, 55, 0.25)',
-                        'gold-glow-lg': '0 0 40px -5px rgba(212, 175, 55, 0.4)'
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Link preview (LinkedIn, WhatsApp, Slack, X). Image URLs must be absolute. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ronisadgan.github.io/cv-website/">
+  <meta property="og:title" content="Roni Sadgan | QA Engineer · Manual &amp; Automation">
+  <meta property="og:description" content="Fintech QA with Python + Playwright + pytest automation, GitHub Actions CI, and a 290+ test framework.">
+  <meta property="og:image" content="https://ronisadgan.github.io/cv-website/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Roni Sadgan, QA Engineer, Manual and Automation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ronisadgan.github.io/cv-website/assets/og-image.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0a10'/><text x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%238c52ff'>RS</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-obsidian-900 text-gray-200 font-sans antialiased selection:bg-gold-500 selection:text-black">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Background Ambient Glows -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div class="absolute -top-40 -left-40 w-96 h-96 bg-gold-600/10 rounded-full blur-3xl"></div>
-        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-gold-700/10 rounded-full blur-3xl"></div>
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#top" aria-label="Back to top">
+        <span class="nav__logo-mark">RS</span>
+        <span class="nav__logo-text">roni<span class="accent">.</span>sadgan</span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#automation">Automation</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav__cta">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-out glass-card border-gold-500 px-5 py-3 rounded-xl flex items-center gap-3 text-gold-300 shadow-gold-glow">
-        <i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
-        <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
-    </div>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
 
-    <!-- Navigation Bar -->
-    <nav class="sticky top-0 z-40 bg-obsidian-900/80 backdrop-blur-md border-b border-gold-500/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 via-gold-600 to-obsidian-900 p-[1px] shadow-gold-glow group-hover:scale-105 transition-transform">
-                        <div class="w-full h-full bg-obsidian-900 rounded-[11px] flex items-center justify-center">
-                            <span class="font-serif text-xl font-bold gold-gradient-text">RS</span>
-                        </div>
-                    </div>
-                    <span class="font-serif text-lg font-bold tracking-wider text-white group-hover:text-gold-400 transition-colors">
-                        RONI SADGAN
-                    </span>
-                </a>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="hero__status"><span class="pulse"></span>Open to QA &amp; QA Automation roles</p>
+          <h1 class="hero__name">Roni Sadgan</h1>
+          <p class="hero__role mono">QA Engineer <span class="accent">·</span> Manual &amp; Automation</p>
+          <p class="hero__lead">
+            I test banking and payment flows, write automated tests in
+            <strong>Python + Playwright</strong>, and stop critical bugs before they reach customers.
+          </p>
 
-                <div class="hidden md:flex items-center gap-8 text-sm tracking-wide font-medium">
-                    <a href="#about" class="text-gray-300 hover:text-gold-400 transition-colors">About</a>
-                    <a href="#experience" class="text-gray-300 hover:text-gold-400 transition-colors">Experience</a>
-                    <a href="#projects" class="text-gray-300 hover:text-gold-400 transition-colors">Projects</a>
-                    <a href="#gallery" class="text-gray-300 hover:text-gold-400 transition-colors">Gallery</a>
-                    <a href="#skills" class="text-gray-300 hover:text-gold-400 transition-colors">Skills</a>
-                </div>
-
-                <div class="hidden md:flex items-center">
-                    <a href="#contact" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-gold-500 to-gold-600 text-obsidian-900 font-bold text-sm tracking-wide hover:shadow-gold-glow hover:brightness-110 transition-all flex items-center gap-2">
-                        <i class="fa-solid fa-paper-plane text-xs"></i> Get In Touch
-                    </a>
-                </div>
-
-                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-gold-400 text-xl focus:outline-none p-2">
-                    <i class="fa-solid fa-bars" id="menu-icon"></i>
-                </button>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#automation">View my automation work</a>
+            <a class="btn btn--ghost" href="assets/Roni-Sadgan-CV.pdf" download="Roni-Sadgan-CV.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+              Download CV
+            </a>
+            <div class="hero__socials">
+              <a class="icon-btn" href="https://www.linkedin.com/in/ronisadgan/" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg>
+              </a>
+              <a class="icon-btn" href="https://github.com/RoniSadgan" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+              </a>
             </div>
+          </div>
+
+          <ul class="hero__stats">
+            <li><span class="stat__num">1+</span><span class="stat__label">years in QA</span></li>
+            <li><span class="stat__num">300+</span><span class="stat__label">bugs found</span></li>
+            <li><span class="stat__num">290+</span><span class="stat__label">automated tests</span></li>
+          </ul>
         </div>
 
-        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-800/95 border-b border-gold-500/20 px-4 pt-2 pb-6 space-y-3">
-            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-gold-400">About</a>
-            <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-gold-400">Experience</a>
-            <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-gold-400">Projects</a>
-            <a href="#gallery" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-gold-400">Gallery</a>
-            <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-gray-200 hover:text-gold-400">Skills</a>
+        <div class="hero__photo-wrap">
+          <div class="hero__ring" aria-hidden="true"></div>
+          <img class="hero__photo" src="assets/photo.jpg" alt="Roni Sadgan on a rooftop in Athens at night" width="600" height="600">
         </div>
-    </nav>
+      </div>
+    </section>
 
-    <!-- Main Content Container -->
-    <main class="relative z-10 space-y-24 py-10">
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="section__head reveal">
+          <p class="section__kicker mono">// about</p>
+          <h2 class="section__title">Manual testing at the core, automation on top</h2>
+        </div>
 
-        <!-- HERO SECTION -->
-        <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-8 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wider uppercase">
-                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
-                        Available for Manual QA Roles
-                    </div>
+        <div class="about__grid">
+          <div class="about__text reveal">
+            <p>
+              I'm a QA Engineer with <strong>1+ years</strong> of hands-on testing across Web, Mobile and Backend
+              in Agile/Scrum R&amp;D teams. At a fintech company I tested banking and payment flows for
+              two releases a week, and wrote automated regression tests in Python + Playwright alongside my manual work.
+            </p>
+            <p>
+              I test REST APIs and SQL data, write clear STP/STD/STR documentation, and build my own automation
+              projects with pytest and CI in GitHub Actions.
+            </p>
+          </div>
 
-                    <div>
-                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-none">
-                            Hi, I'm <span class="gold-gradient-text font-serif">Roni Sadgan</span>
-                        </h1>
-                        <h2 class="text-xl sm:text-2xl font-semibold text-gray-400 mt-3 tracking-wide flex items-center gap-3">
-                            <span class="w-8 h-[2px] bg-gold-500 inline-block"></span>
-                            Manual QA Engineer
-                        </h2>
-                    </div>
+          <ul class="about__facts reveal">
+            <li>
+              <span class="fact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div><span class="fact__label">Location</span><span class="fact__value">Holon, Israel</span></div>
+            </li>
+            <li>
+              <span class="fact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+              </span>
+              <div><span class="fact__label">Languages</span><span class="fact__value">Hebrew (Native) · Persian (Native) · English (Fluent)</span></div>
+            </li>
+            <li>
+              <span class="fact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4"/></svg>
+              </span>
+              <div><span class="fact__label">Education</span><span class="fact__value fact__courses">
+                  <span>QA Automation Course <span class="fact__year mono">2026</span></span>
+                  <span>Manual QA Course <span class="fact__year mono">2025</span></span>
+                </span>
+                <a class="fact__link mono" href="https://automation.co.il/" target="_blank" rel="noopener">Automation College ↗</a></div>
+            </li>
+            <li>
+              <span class="fact__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg>
+              </span>
+              <div><span class="fact__label">Service</span><span class="fact__value">IDF, full military service</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-3xl font-light">
-                        Manual QA Engineer with comprehensive experience in writing strategic QA documentation 
-                        (<span class="text-gold-400 font-medium">STR/STD/STP</span>) and executing functional, regression, API, and UI testing across <span class="text-white font-medium">Web, Mobile, and Backend</span> platforms. 
-                        Proven record of driving high-quality product releases, conducting root-cause analysis on 300+ bugs, and leveraging <span class="text-gold-400 font-medium">AI tools (Claude)</span>
-                    </p>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section section--alt" id="experience">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__kicker mono">// experience</p>
+          <h2 class="section__title">Where I've tested</h2>
+        </div>
 
-                    <div class="pt-4 flex flex-wrap gap-4 items-center">
-                        <a href="#contact" class="px-6 py-3 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-600 text-obsidian-900 font-bold text-sm tracking-wide shadow-gold-glow hover:scale-105 transition-all">
-                            Hire Me / Contact
-                        </a>
-                        <a href="https://www.linkedin.com/in/ronisadgan/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-obsidian-800 border border-gold-500/40 text-gold-400 font-semibold text-sm hover:bg-gold-500/10 hover:border-gold-500 transition-all flex items-center gap-2">
-                            <i class="fa-brands fa-linkedin text-base"></i> LinkedIn Profile
-                        </a>
-                    </div>
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="card__top">
+                <div class="card__head">
+                  <img class="company-logo" src="assets/logos/crowded.png" alt="Crowded logo" width="44" height="44">
+                  <div>
+                  <h3 class="card__title">Manual QA <span class="card__at">@ Crowded</span></h3>
+                  <p class="card__sub">Fintech platform for nonprofits: banking, payments, expenses</p>
+                  </div>
                 </div>
-
-                <!-- Quick Info Table Card -->
-                <div class="lg:col-span-4">
-                    <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
-                        <h3 class="font-serif text-lg font-bold text-gold-400 tracking-wider uppercase border-b border-gold-500/20 pb-3 flex items-center gap-2">
-                            <i class="fa-solid fa-address-card"></i> Quick Info
-                        </h3>
-
-                        <div class="space-y-4 text-sm">
-                            <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
-                                    <i class="fa-solid fa-user"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-gray-400">User</p>
-                                    <p class="text-white font-medium">Roni Sadgan</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3 group cursor-pointer" onclick="copyToClipboard('052-483-5230', 'Phone copied!')">
-                                <div class="w-9 h-9 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0 group-hover:bg-gold-500 group-hover:text-obsidian-900 transition-colors">
-                                    <i class="fa-solid fa-phone"></i>
-                                </div>
-                                <div class="flex-1">
-                                    <p class="text-xs text-gray-400">Phone (Click to copy)</p>
-                                    <p class="text-white font-medium group-hover:text-gold-300">052-483-5230</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3 group cursor-pointer" onclick="copyToClipboard('ronisadgan@gmail.com', 'Email copied!')">
-                                <div class="w-9 h-9 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0 group-hover:bg-gold-500 group-hover:text-obsidian-900 transition-colors">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </div>
-                                <div class="flex-1 overflow-hidden">
-                                    <p class="text-xs text-gray-400">Email</p>
-                                    <p class="text-white font-medium truncate group-hover:text-gold-300">ronisadgan@gmail.com</p>
-                                </div>
-                            </div>
-
-                            <div class="flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                </div>
-                                <div>
-                                    <p class="text-xs text-gray-400">Location</p>
-                                    <p class="text-white font-medium">Tel Aviv, Israel</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+                <span class="chip mono">Nov 2025 – Jul 2026</span>
+              </div>
+              <ul class="bullets">
+                <li>Ran E2E, functional and regression testing of <strong>banking and payment flows</strong> across Web, Mobile and Backend for <strong>2 releases a week</strong>.</li>
+                <li>Found, documented and tracked <strong>300+ bugs</strong>, including high-severity blockers; flagged critical bugs that <strong>held back 15+ releases</strong> until they were fixed.</li>
+                <li>Verified server-side logic and data: REST API testing with Postman and database consistency checks with SQL.</li>
+                <li>Investigated escalated Customer Support tickets by analyzing system logs, isolating the defect and handing developers the root cause.</li>
+                <li>Wrote <strong>40+ automated regression tests</strong> in <strong>Python + Playwright</strong> (signup/login, payments and transfers, dues collection, cards and expenses) alongside manual testing.</li>
+                <li>Tested marketing conversion funnels end to end, and wrote STP/STD/STR documentation in JIRA and TestRail.</li>
+              </ul>
+              <ul class="tags">
+                <li>Fintech</li><li>Web</li><li>Mobile</li><li>REST API</li><li>SQL</li><li>Playwright</li>
+              </ul>
             </div>
-        </section>
+          </li>
 
-<!-- WORK EXPERIENCE -->
-        <section id="experience" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
-                <h2 class="text-xs font-semibold text-gold-400 uppercase tracking-widest">Career History</h2>
-                <h3 class="text-3xl sm:text-4xl font-bold font-serif text-white">Professional Experience</h3>
-                <div class="w-16 h-[2px] bg-gold-500 mx-auto"></div>
+          <li class="timeline__item reveal">
+            <span class="timeline__dot" aria-hidden="true"></span>
+            <div class="card">
+              <div class="card__top">
+                <div class="card__head">
+                  <span class="company-logo company-logo--letter company-logo--orange" aria-hidden="true">G</span>
+                  <div>
+                  <h3 class="card__title">Manual QA (Contract) <span class="card__at">@ Gigit</span></h3>
+                  <p class="card__sub">Marketplace app for local odd jobs: babysitting, home repairs, dog walking</p>
+                  </div>
+                </div>
+                <span class="chip mono">May 2025 – Nov 2025</span>
+              </div>
+              <ul class="bullets">
+                <li>Tested a pre-release mobile app on <strong>10+ Android and iOS versions</strong> for compatibility and consistent performance.</li>
+                <li>Wrote and maintained <strong>150+ TestRail test cases</strong> covering key features and user flows.</li>
+                <li>Reported bugs in JIRA with clear reproduction steps.</li>
+                <li>Took part in feature reviews and release-readiness meetings that decided when the app would launch.</li>
+              </ul>
+              <ul class="tags">
+                <li>Android</li><li>iOS</li><li>TestRail</li><li>JIRA</li>
+              </ul>
             </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-            <div class="relative border-l-2 border-gold-500/30 ml-4 lg:ml-64 space-y-12">
-                <!-- Crowded -->
-                <div class="relative pl-6 sm:pl-10 group">
-                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-obsidian-900 border-2 border-gold-400 group-hover:bg-gold-400 transition-colors shadow-gold-glow"></div>
-                    <div class="lg:absolute lg:-left-60 lg:top-2 text-xs font-semibold uppercase tracking-wider text-gold-400 mb-2 lg:mb-0">
-                        Nov 2025 – Jul 2026
-                    </div>
-                    <div class="glass-card p-6 sm:p-8 rounded-2xl space-y-4">
-                        <div class="flex flex-wrap justify-between items-start gap-2 border-b border-gold-500/20 pb-4">
-                            <div>
-                                <h4 class="text-xl font-bold text-white">Manual QA Engineer</h4>
-                                <h5 class="text-gold-400 font-medium text-sm">Crowded</h5>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-gold-500/10 text-gold-300 text-xs font-semibold border border-gold-500/30">Web, Mobile & Backend</span>
-                        </div>
-                        <ul class="space-y-2.5 text-sm text-gray-300">
-                            <li><i class="fa-solid fa-angle-right text-gold-400 mr-2"></i>Executed E2E, functional, and regression testing across Web, Mobile, and Backend platforms.</li>
-                            <li><i class="fa-solid fa-angle-right text-gold-400 mr-2"></i>Conducted backend verification, database consistency checks, and REST API testing with Postman.</li>
-                            <li><i class="fa-solid fa-angle-right text-gold-400 mr-2"></i>Identified, documented, and tracked 300+ bugs, halting risky releases to protect production stability.</li>
-                            <li><i class="fa-solid fa-angle-right text-gold-400 mr-2"></i>Leveraged Claude AI to assist in writing and optimizing automated test scripts.</li>
-                        </ul>
-                    </div>
-                </div>
+    <!-- ============ AUTOMATION (featured) ============ -->
+    <section class="section" id="automation">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__kicker mono">// featured project</p>
+          <h2 class="section__title">Playwright Automation Framework</h2>
+          <p class="section__intro">
+            A Page Object Model framework in <strong class="inline-logos"><img class="logo-i" src="assets/logos/python.svg" alt="" width="16" height="16">Python + <img class="logo-i" src="assets/logos/playwright.svg" alt="" width="16" height="16">Playwright + <img class="logo-i" src="assets/logos/pytest.svg" alt="" width="16" height="16">pytest</strong>, with its own locator
+            scanner, a code generator, and CI that checks live sites for changes every day.
+          </p>
+        </div>
 
-                <!-- Gigit -->
-                <div class="relative pl-6 sm:pl-10 group">
-                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-obsidian-900 border-2 border-gold-400 group-hover:bg-gold-400 transition-colors shadow-gold-glow"></div>
-                    <div class="lg:absolute lg:-left-60 lg:top-2 text-xs font-semibold uppercase tracking-wider text-gold-400 mb-2 lg:mb-0">
-                        May 2025 – Nov 2025
-                    </div>
-                    <div class="glass-card p-6 sm:p-8 rounded-2xl space-y-4">
-                        <div class="flex flex-wrap justify-between items-start gap-2 border-b border-gold-500/20 pb-4">
-                            <div>
-                                <h4 class="text-xl font-bold text-white">Manual QA Engineer</h4>
-                                <h5 class="text-gold-400 font-medium text-sm">Gigit Mobile App</h5>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-gold-500/10 text-gold-300 text-xs font-semibold border border-gold-500/30">Mobile App</span>
-                        </div>
-                        <ul class="space-y-2.5 text-sm text-gray-300">
-                            <li><i class="fa-solid fa-angle-right text-gold-400 mr-2"></i>Identified and documented bugs using JIRA with clear reproducible steps for developers.</li>
-                            <li><i class="fa-solid fa-angle-right text-gold-400 mr-2"></i>Wrote and managed detailed test cases in TestRail covering key features and user flows across Android and iOS.</li>
-                            <li><i class="fa-solid fa-angle-right text-gold-400 mr-2"></i>Evaluated release readiness and contributed to key launch decisions.</li>
-                        </ul>
-                    </div>
-                </div>
+        <div class="auto__grid">
+          <div class="terminal reveal" id="terminal" aria-label="Animated example of the test suite running">
+            <div class="terminal__bar">
+              <span class="dot dot--red"></span><span class="dot dot--yellow"></span><span class="dot dot--green"></span>
+              <span class="terminal__title mono">pom-automation-playwright — zsh</span>
+              <button class="terminal__replay mono" id="terminalReplay" type="button" aria-label="Replay the terminal animation">↻ replay</button>
             </div>
-        </section>
+            <pre class="terminal__body mono" id="terminalBody" aria-live="off"></pre>
+          </div>
 
-        <!-- PROJECTS SECTION -->
-        <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
-                <h2 class="text-xs font-semibold text-gold-400 uppercase tracking-widest">Portfolio Reports</h2>
-                <h3 class="text-3xl sm:text-4xl font-bold font-serif text-white">Featured QA Projects</h3>
-                <div class="w-16 h-[2px] bg-gold-500 mx-auto"></div>
+          <div class="auto__side reveal">
+            <ul class="feature-list">
+              <li>
+                <span class="feature__num mono">01</span>
+                <div>
+                  <h3>290+ UI and API tests</h3>
+                  <p>Across 3 sites: SauceDemo, The Internet, and PayFlow, a fintech wallet app I built as a realistic test target.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feature__num mono">02</span>
+                <div>
+                  <h3>Locator scanner + generator</h3>
+                  <p>Finds every interactive element on a page, picks the most stable unique locator, and generates page objects and smoke tests from it.</p>
+                </div>
+              </li>
+              <li>
+                <span class="feature__num mono">03</span>
+                <div>
+                  <h3><img class="logo-i" src="assets/logos/githubactions.svg" alt="" width="16" height="16">CI in GitHub Actions</h3>
+                  <p>Tests run on every push with an HTML report, and a daily job detects locator changes on live sites and opens an issue.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="auto__bottom">
+              <ul class="tags">
+                <li><img class="logo-i" src="assets/logos/python.svg" alt="" width="16" height="16">Python</li><li><img class="logo-i" src="assets/logos/playwright.svg" alt="" width="16" height="16">Playwright</li><li><img class="logo-i" src="assets/logos/pytest.svg" alt="" width="16" height="16">pytest</li><li>POM</li><li><img class="logo-i" src="assets/logos/githubactions.svg" alt="" width="16" height="16">GitHub Actions</li><li>YAML</li>
+              </ul>
+              <a class="btn btn--primary" href="https://github.com/RoniSadgan/pom-automation-playwright" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+                View code on GitHub
+              </a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Amazon STR -->
-                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 flex flex-col justify-between group">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="p-3 rounded-xl bg-gold-500/10 text-gold-400 border border-gold-500/30 text-xl"><i class="fa-solid fa-mobile-screen"></i></span>
-                            <span class="text-xs font-semibold text-gold-300 bg-obsidian-900 px-3 py-1 rounded-full border border-gold-500/20">PDF Report</span>
-                        </div>
-                        <h4 class="text-2xl font-bold text-white group-hover:text-gold-300 transition-colors">Amazon Mobile STR</h4>
-                        <p class="text-gray-300 text-sm leading-relaxed">
-                            Software Test Report On a Major Shopping Application. Designed and executed 550+ TestRail cases, logged 70+ JIRA bugs.
-                        </p>
-                    </div>
-                    <div class="pt-6 border-t border-gold-500/20">
-                        <a href="https://ronisadgan.github.io/Projects-2/STR%20Amazon.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gold-500/10 border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-obsidian-900 text-xs font-bold transition-all">
-                            View Amazon STR (PDF) <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                        </a>
-                    </div>
-                </div>
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__kicker mono">// course projects</p>
+          <h2 class="section__title">Software Test Reports</h2>
+          <p class="section__intro">
+            Course projects on a major shopping app and website: <strong>550+ TestRail cases</strong> designed and run,
+            <strong>70+ JIRA bugs</strong> logged with clear reproduction steps, and full STRs written.
+          </p>
+        </div>
 
-                <!-- Aliexpress STR -->
-                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 flex flex-col justify-between group">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="p-3 rounded-xl bg-gold-500/10 text-gold-400 border border-gold-500/30 text-xl"><i class="fa-solid fa-globe"></i></span>
-                            <span class="text-xs font-semibold text-gold-300 bg-obsidian-900 px-3 py-1 rounded-full border border-gold-500/20">PDF Report</span>
-                        </div>
-                        <h4 class="text-2xl font-bold text-white group-hover:text-gold-300 transition-colors">Aliexpress Web STR</h4>
-                        <p class="text-gray-300 text-sm leading-relaxed">
-                            Software Test Report On a Major Shopping Website. Comprehensive test scenarios and structured execution reports.
-                        </p>
-                    </div>
-                    <div class="pt-6 border-t border-gold-500/20">
-                        <a href="https://ronisadgan.github.io/Projects/Final%20Aliexpress%20STR%20-%20Roni%20Sadgan.pdf" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gold-500/10 border border-gold-500/40 text-gold-400 hover:bg-gold-500 hover:text-obsidian-900 text-xs font-bold transition-all">
-                            View Aliexpress STR (PDF) <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div class="projects">
+          <a class="project card reveal" href="https://ronisadgan.github.io/Projects-2/STR%20Amazon.pdf" target="_blank" rel="noopener">
+            <img class="project__app-icon" src="assets/logos/amazon-icon.svg" alt="" width="48" height="48">
+            <h3 class="card__title">Amazon Mobile STR</h3>
+            <p>Software test report on the Amazon shopping app for Android and iOS.</p>
+            <span class="project__link mono">Open PDF report ↗</span>
+          </a>
 
-        <!-- PERSONAL GALLERY SECTION -->
-        <section id="gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
-                <h2 class="text-xs font-semibold text-gold-400 uppercase tracking-widest">Personal Moments</h2>
-                <h3 class="text-3xl sm:text-4xl font-bold font-serif text-white">Personal Gallery</h3>
-                <p class="text-xs text-gray-400">Click any image to view in full size</p>
-                <div class="w-16 h-[2px] bg-gold-500 mx-auto"></div>
-            </div>
+          <a class="project card reveal" href="https://ronisadgan.github.io/Projects/Final%20Aliexpress%20STR%20-%20Roni%20Sadgan.pdf" target="_blank" rel="noopener">
+            <img class="project__app-icon" src="assets/logos/aliexpress-icon.svg" alt="" width="48" height="48">
+            <h3 class="card__title">AliExpress Web STR</h3>
+            <p>Software test report on the AliExpress website, with structured test scenarios and execution results.</p>
+            <span class="project__link mono">Open PDF report ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer group" onclick="openModal('images/roni1.png')">
-                    <img src="images/roni1.png" alt="Roni 1" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer group" onclick="openModal('images/roni2.jpg')">
-                    <img src="images/roni2.jpg" alt="Roni 2" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer group" onclick="openModal('images/roni3.jpeg')">
-                    <img src="images/roni3.jpeg" alt="Roni 3" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer group" onclick="openModal('images/roni4.jpeg')">
-                    <img src="images/roni4.jpeg" alt="Roni 4" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer group" onclick="openModal('images/roni5.jpeg')">
-                    <img src="images/roni5.jpeg" alt="Roni 5" class="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-        </section>
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__kicker mono">// skills</p>
+          <h2 class="section__title">Toolkit</h2>
+        </div>
 
-        <!-- SKILLS SECTION -->
-        <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
-                <h2 class="text-xs font-semibold text-gold-400 uppercase tracking-widest">Technical Toolkit</h2>
-                <h3 class="text-3xl sm:text-4xl font-bold font-serif text-white">Skills & Competencies</h3>
-                <div class="w-16 h-[2px] bg-gold-500 mx-auto"></div>
-            </div>
+        <div class="skills">
+          <div class="skill-group card reveal">
+            <h3 class="skill-group__title"><span class="mono accent">&gt;_</span> Automation</h3>
+            <ul class="tags tags--lg">
+              <li><img class="logo-i" src="assets/logos/python.svg" alt="" width="16" height="16">Python</li><li><img class="logo-i" src="assets/logos/playwright.svg" alt="" width="16" height="16">Playwright</li><li><img class="logo-i" src="assets/logos/pytest.svg" alt="" width="16" height="16">pytest</li><li>Page Object Model</li><li>Git</li><li><img class="logo-i" src="assets/logos/githubactions.svg" alt="" width="16" height="16">GitHub Actions (CI)</li>
+            </ul>
+          </div>
+          <div class="skill-group skill-group--wide card reveal">
+            <h3 class="skill-group__title"><span class="mono accent">{ }</span> QA Tools &amp; Tech</h3>
+            <ul class="tags tags--lg">
+              <li>JIRA</li><li>TestRail</li><li>Postman</li><li>Chrome DevTools</li><li>REST APIs</li><li>SQL</li><li>Salesforce CRM</li><li>Confluence</li><li>Swagger</li><li>Fiddler</li><li>BrowserStack</li><li>Android Studio</li><li>HTML</li><li>CSS</li><li>JSON</li><li>YAML</li>
+            </ul>
+          </div>
+          <div class="skill-group skill-group--wide card reveal">
+            <h3 class="skill-group__title"><span class="mono accent">✓</span> Testing &amp; Domain</h3>
+            <ul class="tags tags--lg">
+              <li>Fintech, Banking &amp; Payments</li><li>Functional</li><li>E2E</li><li>Regression</li><li>Sanity</li><li>Exploratory</li><li>API</li><li>Mobile (Android/iOS)</li><li>STP/STD/STR</li><li>Agile/Scrum</li>
+            </ul>
+          </div>
+          <div class="skill-group card reveal">
+            <h3 class="skill-group__title"><span class="mono accent">✦</span> AI-Assisted Testing</h3>
+            <ul class="tags tags--lg">
+              <li>Claude Code</li><li>ChatGPT</li><li>Codex</li><li>Gemini</li><li>DeepSeek</li><li>GitHub Copilot</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glass-card rounded-2xl p-6 space-y-4">
-                    <h4 class="font-serif text-lg font-bold text-white border-b border-gold-500/20 pb-3">QA & Tools</h4>
-                    <div class="flex flex-wrap gap-2 pt-2 text-xs">
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">Manual/Automation testing</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">Claude AI</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">JIRA & TestRail</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">Postman</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">Selenium WebDriver</span>
-                    </div>
-                </div>
-                <div class="glass-card rounded-2xl p-6 space-y-4">
-                    <h4 class="font-serif text-lg font-bold text-white border-b border-gold-500/20 pb-3">Tech & Databases</h4>
-                    <div class="flex flex-wrap gap-2 pt-2 text-xs">
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">REST/SOAP APIs</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">SQL & MongoDB</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">Python, Java, C#</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">HTML / CSS</span>
-                    </div>
-                </div>
-                <div class="glass-card rounded-2xl p-6 space-y-4">
-                    <h4 class="font-serif text-lg font-bold text-white border-b border-gold-500/20 pb-3">Methodologies</h4>
-                    <div class="flex flex-wrap gap-2 pt-2 text-xs">
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">STP / STD / STR</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">E2E, Regression, Sanity</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">Agile / Scrum</span>
-                        <span class="px-3 py-1 rounded bg-obsidian-900 text-gold-300 border border-gold-500/20">OWASP Basic</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <!-- ============ OFF THE CLOCK ============ -->
+    <section class="section section--alt" id="life">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__kicker mono">// off the clock</p>
+          <h2 class="section__title">Away from the bug tracker</h2>
+        </div>
+        <ul class="gallery">
+          <li class="gallery__item reveal"><button type="button" class="gallery__btn" data-full="assets/gallery/dog.jpg">
+            <img src="assets/gallery/dog.jpg" alt="Roni with his dog" loading="lazy" width="1000" height="1333" style="object-position: 50% 40%">
+            <span class="gallery__cap mono">Me &amp; my dog</span></button></li>
+          <li class="gallery__item reveal"><button type="button" class="gallery__btn" data-full="assets/gallery/sea.jpg">
+            <img src="assets/gallery/sea.jpg" alt="Roni by the sea in Greece" loading="lazy" width="1000" height="1333" style="object-position: 40% 60%">
+            <span class="gallery__cap mono">Greece</span></button></li>
+          <li class="gallery__item reveal"><button type="button" class="gallery__btn" data-full="assets/gallery/piano.jpg">
+            <img src="assets/gallery/piano.jpg" alt="Roni playing a grand piano" loading="lazy" width="1000" height="1048" style="object-position: 55% 50%">
+            <span class="gallery__cap mono">Piano</span></button></li>
+          <li class="gallery__item reveal"><button type="button" class="gallery__btn" data-full="assets/gallery/meerkat.jpg">
+            <img src="assets/gallery/meerkat.jpg" alt="Roni holding a meerkat" loading="lazy" width="1000" height="1333" style="object-position: 55% 45%">
+            <span class="gallery__cap mono">Meerkat friend</span></button></li>
+        </ul>
+      </div>
+    </section>
 
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-gold-500/30 shadow-gold-glow text-center space-y-6">
-                <h3 class="text-3xl font-bold font-serif text-white">Let's Connect</h3>
-                <p class="text-gray-300 text-sm max-w-xl mx-auto">Feel free to reach out directly via email or phone.</p>
-                <div class="flex flex-wrap justify-center gap-4">
-                    <a href="mailto:ronisadgan@gmail.com" class="px-6 py-3 rounded-xl bg-gold-500 text-obsidian-900 font-bold text-sm">Send Email</a>
-                    <a href="https://www.linkedin.com/in/ronisadgan/" target="_blank" class="px-6 py-3 rounded-xl bg-obsidian-800 border border-gold-500/40 text-gold-400 font-semibold text-sm">LinkedIn</a>
-                </div>
-            </div>
-        </section>
+    <dialog class="lightbox" id="lightbox" aria-label="Photo">
+      <button class="lightbox__close" type="button" aria-label="Close photo">✕</button>
+      <img class="lightbox__img" id="lightboxImg" alt="">
+    </dialog>
 
-    </main>
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container contact__inner reveal">
+        <p class="section__kicker mono">// contact</p>
+        <h2 class="contact__title">Let's talk about your <span class="gradient-text">next release</span></h2>
+        <p class="contact__lead">Looking for a QA or QA Automation role. The fastest way to reach me is email or phone.</p>
 
-    <!-- Lightbox Modal for Gallery -->
-    <div id="imageModal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4" onclick="closeModal()">
-        <span class="absolute top-6 right-8 text-gold-400 text-3xl cursor-pointer">&times;</span>
-        <img id="modalImage" class="max-w-full max-h-[85vh] rounded-xl border-2 border-gold-500 shadow-gold-glow-lg">
+        <div class="contact__grid">
+          <a class="contact__item card" href="mailto:ronisadgan@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span class="contact__label">Email</span>
+            <span class="contact__value">ronisadgan@gmail.com</span>
+          </a>
+          <button class="contact__item card" type="button" id="copyPhone" data-phone="052-483-5230">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+            <span class="contact__label">Phone <span class="contact__hint">(click to copy)</span></span>
+            <span class="contact__value" id="phoneValue">052-483-5230</span>
+          </button>
+          <a class="contact__item card" href="https://www.linkedin.com/in/ronisadgan/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.75h4v11H3zm7 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg>
+            <span class="contact__label">LinkedIn</span>
+            <span class="contact__value">linkedin.com/in/ronisadgan</span>
+          </a>
+          <a class="contact__item card" href="https://github.com/RoniSadgan" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+            <span class="contact__label">GitHub</span>
+            <span class="contact__value">github.com/RoniSadgan</span>
+          </a>
+        </div>
+
+        <a class="btn btn--primary btn--lg" href="assets/Roni-Sadgan-CV.pdf" download="Roni-Sadgan-CV.pdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+          Download my CV (PDF)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="mono">© <span id="year">2026</span> Roni Sadgan</p>
+      <p class="mono footer__built"><a href="#top">back to top ↑</a></p>
     </div>
+    <!-- Easter egg: a duck that walks along the bottom once you scroll all the way down. -->
+    <div class="duck-track">
+      <button class="duck" id="duck" type="button" aria-label="A walking duck. Click it.">
+        <img src="assets/duck.gif" alt="" width="56" height="65" loading="lazy">
+      </button>
+    </div>
+  </footer>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-gold-500/20 bg-obsidian-900 py-8 text-center text-xs text-gray-400">
-        <p>© 2026 Roni Sadgan. All rights reserved.</p>
-    </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- INTERACTIVE JAVASCRIPT -->
-    <script>
-        function copyToClipboard(text, message) {
-            navigator.clipboard.writeText(text).then(() => showToast(message));
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').innerText = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
-
-        // Lightbox Functions
-        function openModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            modalImg.src = imageSrc;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('imageModal');
-            modal.classList.remove('flex');
-            modal.classList.add('hidden');
-        }
-
-        // Mobile Menu Toggle
-        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-    </script>
+  <script src="script.js"></script>
 </body>
 </html>
