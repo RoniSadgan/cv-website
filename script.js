@@ -50,25 +50,6 @@
   );
   sections.forEach((s) => spy.observe(s));
 
-  /* ---------- reveal on scroll ---------- */
-  const revealEls = document.querySelectorAll(".reveal");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const revealer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    revealEls.forEach((el) => revealer.observe(el));
-  }
-
   /* ---------- toast ---------- */
   const toast = document.getElementById("toast");
   let toastTimer;
