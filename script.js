@@ -77,6 +77,24 @@
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
   }
 
+  /* ---------- demo video ---------- */
+  // The video only starts downloading when someone opens it (preload="none").
+  const demoBox = document.getElementById("demoBox");
+  const demoVideo = document.getElementById("demoVideo");
+  const demoOpen = document.getElementById("demoOpen");
+  if (demoBox && demoBox.showModal && demoOpen) {
+    demoOpen.addEventListener("click", () => {
+      demoBox.showModal();
+      demoVideo.play().catch(() => {});
+    });
+    demoBox.querySelector(".lightbox__close").addEventListener("click", () => demoBox.close());
+    demoBox.addEventListener("click", (e) => { if (e.target === demoBox) demoBox.close(); });
+    demoBox.addEventListener("close", () => demoVideo.pause());
+  } else if (demoOpen) {
+    // Very old browsers without <dialog>: just open the file.
+    demoOpen.addEventListener("click", () => { window.location.href = "assets/demo/automation-demo.mp4"; });
+  }
+
   /* ---------- duck easter egg ---------- */
   const duck = document.getElementById("duck");
   if (duck) {
@@ -122,7 +140,7 @@
   // Each step: a typed command, or output lines printed one by one.
   // Test file names come from the real repo.
   const script = [
-    { type: "cmd", text: 'pytest -m "not live" -q' },
+    { type: "cmd", text: "pytest -q" },
     { type: "tests", files: [
       ["sites/fintech/tests/test_login.py", 12, 6],
       ["sites/fintech/tests/test_transfers.py", 14, 14],
@@ -142,7 +160,7 @@
     ]},
     { type: "out", lines: [
       ["", ""],
-      ["t-summary", "======= 292 passed in 48.31s ======="],
+      ["t-summary", "=== 422 passed, 11 xfailed in 304.12s (0:05:04) ==="],
     ]},
     { type: "cmd", text: "pom-scan --site fintech --verify" },
     { type: "out", lines: [
