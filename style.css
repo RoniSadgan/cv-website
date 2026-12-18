@@ -282,9 +282,12 @@ strong { font-weight: 600; color: #fff; }
 
 /* ---------- course projects ---------- */
 .reports { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; margin-top: 40px; }
-.report { display: grid; grid-template-columns: 44px 1fr; gap: 18px; }
-.report__icon { width: 44px; height: 44px; border-radius: 10px; transition: transform .2s; }
-.report:hover .report__icon { transform: rotate(-6deg) scale(1.06); }
+.report { display: grid; grid-template-columns: 84px 1fr; gap: 22px; align-items: start; }
+.report__cover { display: block; width: 84px; border-radius: 4px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14); box-shadow: 0 6px 18px rgba(0,0,0,.45);
+  transform: rotate(-2deg); transition: transform .2s, box-shadow .2s; }
+.report__cover img { display: block; width: 100%; height: auto; }
+.report:hover .report__cover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 10px 24px rgba(140,82,255,.28); }
 .report__title { font-size: 19px; font-weight: 600; }
 .report p { margin: 6px 0 10px; color: var(--muted); font-size: 16px; }
 
@@ -340,7 +343,7 @@ strong { font-weight: 600; color: #fff; }
 
 /* ---------- footer + duck ---------- */
 .footer { position: relative; padding: 28px 0 70px; border-top: 1px solid var(--rule); overflow: hidden; }
-.footer__inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--faint); font-size: 14.5px; }
+.footer__inner { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; color: var(--faint); font-size: 14.5px; }
 .footer a { color: var(--muted); }
 .footer a:hover { color: #fff; }
 
@@ -404,6 +407,8 @@ strong { font-weight: 600; color: #fff; }
   .hero__lead { font-size: 18px; }
   .section { padding: 72px 0; }
   .reports { grid-template-columns: 1fr; gap: 32px; }
+  .report { grid-template-columns: 68px 1fr; gap: 16px; }
+  .report__cover { width: 68px; }
   .skills > div { grid-template-columns: 1fr; gap: 4px; }
   .terminal-wrap { margin-top: 64px; }
   .margin-note { right: 4px; top: -52px; font-size: 19px; }
